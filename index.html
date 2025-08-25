@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaflet Map - Default Markers</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #map { height: 100vh; }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Initialize the map at your desired center with better zoom
+  const map = L.map('map').setView([-25.765, 28.3145], 17); // Closer zoom
+
+  // Base tile layers
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  });
+
+  const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenTopoMap'
+  });
+
+  osm.addTo(map);
+
+  // Default markers with popups at your locations
+  const marker1 = L.marker([-25.766107, 28.315733]).bindPopup('📍 House 1');
+  const marker2 = L.marker([-25.764203, 28.314254]).bindPopup('📍 House 2');
+  const centerMarker = L.marker([-25.766272, 28.313063]).bindPopup('📍 Center Point');
+
+  // Group the markers
+  const markers = L.layerGroup([centerMarker, marker1, marker2]).addTo(map);
+
+  // Add layer controls
+  const baseMaps = {
+    "OpenStreetMap": osm,
+    "Topographic": topo
+  };
+
+  const overlayMaps = {
+    "Houses & Marker": markers
+  };
+
+  L.control.layers(baseMaps, overlayMaps).addTo(map);
+</script>
+
+</body>
+</html>
